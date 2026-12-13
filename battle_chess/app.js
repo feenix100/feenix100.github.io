@@ -393,7 +393,7 @@ function chooseCpuMove() {
 
 function scheduleCpuTurn(delay = CPU_MOVE_DELAY_MS) {
   cancelCpuTurn();
-  if (!isCpuTurn()) {
+  if (captureAnimating || !isCpuTurn()) {
     syncCpuControls();
     return;
   }
@@ -1488,7 +1488,8 @@ async function completeMove(from, to, promotion, { byCpu = false } = {}) {
   renderPieces();
   updateStatus();
   updateOverlays();
-  if (!byCpu) scheduleCpuTurn();
+  // CPU control can change while the capture animation is running.
+  if (!byCpu || isCpuTurn()) scheduleCpuTurn();
   return true;
 }
 
